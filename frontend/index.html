@@ -12,12 +12,45 @@
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
+<div class="promo-bar" id="promo-bar">Todos los miércoles 2x1 en todas las funciones · Tarifa de estudiante −20 % todos los días</div>
 <header class="barra">
   <a class="logo" href="#/">CINE<span>ESTELAR</span></a>
+  <nav id="nav-main" aria-label="Secciones">
+    <a href="#/" data-sec="cartelera">Cartelera</a>
+    <a href="#/" data-sec="proximamente">Próximamente</a>
+    <a href="#/" data-sec="promociones">Promociones</a>
+    <a href="#/" data-sec="salas">Salas</a>
+  </nav>
   <nav id="nav-user"></nav>
 </header>
 <main id="vista"></main>
-<footer class="pie">Datos e imágenes de películas: TMDB. Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB.</footer>
+<footer class="pie">
+  <div class="pie-grid">
+    <div>
+      <a class="logo" href="#/">CINE<span>ESTELAR</span></a>
+      <p>Proyecto de portafolio: compra de boletas con selección de asientos, descuentos, reseñas verificadas y panel de administración.</p>
+    </div>
+    <div>
+      <h4>Explora</h4>
+      <a href="#/" data-sec="cartelera">Cartelera</a>
+      <a href="#/" data-sec="proximamente">Próximamente</a>
+      <a href="#/compras">Mis compras</a>
+    </div>
+    <div>
+      <h4>Promociones</h4>
+      <a href="#/" data-sec="promociones">2x1 los miércoles</a>
+      <a href="#/" data-sec="promociones">Tarifa de estudiante</a>
+      <a href="#/" data-sec="salas">Salas 2D, 3D y VIP</a>
+    </div>
+    <div>
+      <h4>Tecnología</h4>
+      <p>FastAPI · MongoDB Atlas · JWT · Chart.js</p>
+      <a href="https://github.com/juanpat-no/cine-proyecto" target="_blank" rel="noopener">Código en GitHub</a>
+      <a href="/docs" target="_blank" rel="noopener">Documentación de la API</a>
+    </div>
+  </div>
+  <p class="pie-legal">Datos e imágenes de películas: TMDB. Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB. Los clientes, compras y reseñas son datos de ejemplo.</p>
+</footer>
 
 <dialog id="auth">
   <div class="tabs"><a id="t-login" class="on">Ingresar</a><a id="t-reg">Crear cuenta</a></div>

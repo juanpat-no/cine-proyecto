@@ -22,7 +22,7 @@ h2{margin:0 0 14px;font-size:24px}
 :focus-visible{outline:2px solid var(--promo);outline-offset:2px}
 
 /* ---------- Barra ---------- */
-.barra{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;
+.barra{display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,calc((100% - 1320px)/2 + 20px));
   background:#0d0c14d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:5}
 .logo{font-family:var(--serif);font-weight:800;font-size:22px;letter-spacing:.04em}
@@ -31,7 +31,8 @@ nav{display:flex;gap:18px;align-items:center}
 nav a{color:var(--suave);transition:color .15s}
 nav a:hover{color:var(--texto)}
 .chip{background:var(--panel2);border:1px solid var(--borde);padding:4px 14px;border-radius:99px;font-size:14px}
-main{max-width:1100px;margin:0 auto;padding:28px 20px 70px}
+main{max-width:1320px;margin:0 auto;padding:24px 20px 70px}
+main.v-compras,main.v-funcion{max-width:960px}
 
 /* ---------- Controles ---------- */
 .btn{display:inline-block;background:var(--acento);color:#fff;border:0;border-radius:10px;padding:10px 20px;
@@ -69,7 +70,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acento)}
 .banner:hover .btn{filter:brightness(1.15)}
 
 /* ---------- Cartelera ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 22px}
 .card{display:block}
 .card.soon{opacity:.6}
 .poster{height:285px;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;
@@ -81,18 +82,50 @@ a.card:hover .poster{transform:translateY(-5px);box-shadow:0 16px 36px #000b}
 .clasif{position:absolute;top:12px;right:12px;background:#000a;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
 
 /* ---------- Detalle de película ---------- */
-.detalle{display:grid;grid-template-columns:220px 1fr;gap:30px;margin-bottom:30px}
-.detalle .poster{height:320px}
-.detalle p{color:var(--suave);max-width:62ch}
+.volver{display:inline-block;margin:0 0 14px;color:var(--suave);font-size:14px;transition:color .15s}
+.volver:hover{color:var(--texto)}
+.detalle{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:230px 1fr;gap:32px;
+  align-items:center;padding:32px;border-radius:20px;margin-bottom:36px;background:var(--panel)}
+.det-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(30px) saturate(1.2);opacity:.45;z-index:-2}
+.detalle::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#0d0c14ee 0%,#0d0c14a8 100%)}
+.afiche{aspect-ratio:2/3;width:100%;border-radius:14px;box-shadow:0 18px 50px #000c}
+.det-info h1{margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.meta span{background:#ffffff14;border:1px solid #ffffff1f;border-radius:99px;padding:3px 12px;font-size:13px}
+.meta .clasif-chip{font-weight:700}
+.nota-link{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin-bottom:14px;color:var(--texto);font:inherit}
+button.nota-link{cursor:pointer}
+.nota-link .stars{font-size:20px}
+.nota-link b{font-family:var(--serif);font-size:22px}
+.nota-link .n{color:var(--suave);font-size:14px}
+button.nota-link:hover .n{color:var(--texto);text-decoration:underline}
+.nota-link.sin{color:var(--suave);font-size:14px}
+.sinopsis{color:#d6d4e2;max-width:60ch;margin:0 0 20px;font-size:16px}
+#funciones-t,#resenas{scroll-margin-top:84px}
 .dia{margin:22px 0 10px;text-transform:capitalize;color:var(--suave);font-weight:600}
 .funciones{display:flex;flex-wrap:wrap;gap:10px}
-.funcion{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:12px;
-  padding:12px 18px;display:flex;flex-direction:column;min-width:150px;transition:border-color .15s,background .15s}
-.funcion:hover{border-color:var(--acento);background:var(--panel2)}
-.funcion b{font-family:var(--serif);font-size:20px}
+.dias-tabs{display:flex;gap:10px;overflow-x:auto;padding:10px 4px 14px;margin:0 -4px}
+.dia-tab{position:relative;flex:none;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:1px;
+  background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:10px 12px;color:var(--suave);
+  font:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+.dia-tab small{font-size:12px;text-transform:capitalize;line-height:1.25}
+.dia-tab b{font-family:var(--serif);font-size:24px;line-height:1.15;color:var(--texto)}
+.dia-tab:hover{border-color:var(--suave)}
+.dia-tab.on{background:var(--acento);border-color:var(--acento);color:#ffffffd6}
+.dia-tab.on b{color:#fff}
+.mini{position:absolute;top:-8px;right:-6px;background:var(--promo);color:#1a1405;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}
+.funcion{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:3px;width:176px;transition:border-color .15s,background .15s,transform .15s}
+a.funcion:hover{border-color:var(--acento);background:var(--panel2);transform:translateY(-2px)}
 .funcion span,.funcion small{color:var(--suave);font-size:13px}
-.mini{position:absolute;top:8px;right:8px;background:var(--promo);color:#1a1405;
-  font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}
+.f-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.f-top b{font-family:var(--serif);font-size:24px;line-height:1.2}
+.funcion .fmt{font-size:11px;font-weight:700;border:1px solid var(--borde);border-radius:6px;padding:1px 7px}
+.f-precio{margin-top:6px;font-weight:600}
+.ocup{display:block;height:4px;border-radius:2px;background:var(--panel2);overflow:hidden;margin:8px 0 2px}
+.ocup b{display:block;height:100%;background:var(--ok);border-radius:2px}
+.ocup.alta b{background:var(--acento)}
+.funcion.agotada{opacity:.5;cursor:not-allowed}
 
 /* ---------- Selector de asientos (el momento memorable) ---------- */
 .sala-wrap{overflow-x:auto;padding:6px 0 14px}
@@ -128,11 +161,27 @@ a.card:hover .poster{transform:translateY(-5px);box-shadow:0 16px 36px #000b}
 .etiqueta.cancelada{background:#555}
 
 /* ---------- Mis compras ---------- */
-.compra{background:var(--panel);border:1px solid var(--borde);border-radius:var(--r);padding:16px 20px;
-  margin-bottom:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.compra{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--panel);
+  border:1px solid var(--borde);border-radius:var(--r);padding:14px 18px;margin-bottom:12px}
+.mini-poster{width:64px;height:96px;border-radius:8px;background:var(--panel2) center/cover no-repeat}
+.compra-info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.compra-tit b{font-family:var(--serif);font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--panel2);border:1px solid var(--borde);border-radius:6px;padding:1px 9px;font-size:13px}
+.compra-pago{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.compra-pago b{font-size:20px}
+.compra-pago s{color:var(--suave);font-size:13px}
+.compra-acc{display:flex;gap:8px;margin-top:6px}
+.etiqueta.promo-et{background:#f0b95524;color:var(--promo);border:1px solid #f0b95566}
+.sub-txt{color:var(--suave);margin:0 0 4px}
 .compra.cancelada{opacity:.5}
 .compra small{color:var(--suave)}
 .vacio{color:var(--suave);text-align:center;padding:48px 0}
+.estado{text-align:center;padding:56px 16px;max-width:460px;margin:0 auto}
+.estado svg{width:76px;height:76px;color:var(--suave);opacity:.55;margin-bottom:6px}
+.estado h2{margin:6px 0 8px}
+.estado p{color:var(--suave);margin:0 0 22px}
+.grid>.estado{grid-column:1/-1}
 
 /* ---------- Ticket ---------- */
 .ticket-wrap{max-width:420px;margin:10px auto}
@@ -172,6 +221,7 @@ table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--borde);font-size:14px}
 th{color:var(--suave);font-weight:600;background:var(--panel2)}
 tr:last-child td{border-bottom:0}
+table tr:not(:first-child):hover td{background:#ffffff08}
 
 /* ---------- Diálogo, toast, esqueleto, pie ---------- */
 dialog{background:var(--panel);color:var(--texto);border:1px solid var(--borde);border-radius:18px;padding:24px;width:min(380px,92vw)}
@@ -182,7 +232,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 @keyframes brillo{to{background-position:-200% 0}}
 .sk{height:285px;border-radius:var(--r);background:linear-gradient(90deg,var(--panel) 25%,var(--panel2) 50%,var(--panel) 75%);
   background-size:200% 100%;animation:brillo 1.2s linear infinite}
-.pie{max-width:1100px;margin:0 auto;padding:20px;color:var(--suave);font-size:12px;text-align:center;border-top:1px solid var(--borde)}
+.sk.fila{height:96px;margin-bottom:12px}
 
 /* ---------- Reseñas ---------- */
 .stars{--v:0;display:inline-block;font-size:17px;line-height:1;vertical-align:middle;
@@ -211,17 +261,95 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 .res-cab .btn{margin-left:auto}
 .res p{margin:6px 0 0;max-width:70ch;white-space:pre-line}
 
+/* ---------- Portada: barra de promoción, navegación, carrusel ---------- */
+.promo-bar{background:var(--panel2);color:var(--promo);font-size:13px;font-weight:500;text-align:center;padding:7px 14px;border-bottom:1px solid var(--borde)}
+#nav-main{flex:1;margin-left:36px}
+#nav-main a{font-size:15px}
+section[id]{scroll-margin-top:76px}
+.hero{position:relative;min-height:380px;margin-bottom:6px}
+.hero .slide{position:absolute;inset:0;margin:0;padding:36px 84px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.hero .slide.on{opacity:1;visibility:visible}
+.hero .banner-img{right:84px}
+.banner .nota{color:var(--promo)}
+.hero-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;
+  border:1px solid #ffffff30;background:#0d0c14b3;color:#fff;font-size:24px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;padding:0 0 3px;transition:background .15s}
+.hero-btn:hover{background:var(--acento);border-color:var(--acento)}
+.hero-prev{left:16px}
+.hero-next{right:16px}
+.hero-dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.hero-dots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:#ffffff55;cursor:pointer;transition:width .25s,background .25s}
+.hero-dots button.on{width:24px;background:#fff}
+
+/* ---------- Tarjetas de película ---------- */
+.peli{display:flex;flex-direction:column;gap:10px;min-width:0}
+.peli-img{position:relative;display:block;aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;
+  box-shadow:0 6px 18px #0007;transition:transform .2s,box-shadow .2s}
+.peli-img::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,#000a);pointer-events:none}
+.peli:hover .peli-img{transform:translateY(-4px);box-shadow:0 16px 34px #000b}
+.peli-img .clasif{z-index:1}
+.badge{position:absolute;top:10px;left:10px;z-index:1;font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px}
+.badge.estreno{background:var(--acento);color:#fff}
+.badge.prox{background:#000c;border:1px solid #ffffff44;color:#fff}
+.nota-chip{position:absolute;left:10px;bottom:10px;z-index:1;font-weight:700;font-size:13px;color:var(--promo)}
+.peli-info{display:flex;flex-direction:column;gap:4px}
+.peli-tit{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.25}
+.peli-tit:hover{text-decoration:underline;text-underline-offset:3px}
+.peli-info small{color:var(--suave)}
+.horas{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.horas a{border:1px solid var(--borde);background:var(--panel);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:600;transition:border-color .15s,background .15s}
+.horas a:hover{border-color:var(--acento);background:var(--panel2)}
+.sin-fun{font-size:12px}
+.riel{display:flex;gap:22px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x proximity}
+.riel .peli{flex:0 0 190px;scroll-snap-align:start}
+
+/* ---------- Promociones y salas ---------- */
+.promos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.promo-card{display:flex;flex-direction:column;gap:6px;background:linear-gradient(135deg,var(--panel2),var(--panel));
+  border:1px solid var(--borde);border-radius:var(--r);padding:22px}
+.promo-card .gran{font-family:var(--serif);font-weight:800;font-size:46px;line-height:1;color:var(--promo)}
+.promo-card h3{margin:6px 0 0;font-family:var(--sans);font-size:17px}
+.promo-card p{margin:0;color:var(--suave)}
+
+/* ---------- Pie de página ---------- */
+.pie{margin:48px 0 0;padding:40px max(20px,calc((100% - 1320px)/2 + 20px)) 24px;background:var(--panel);
+  border-top:1px solid var(--borde);color:var(--suave);font-size:14px}
+.pie-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-bottom:28px}
+.pie h4{margin:0 0 10px;color:var(--texto);font-size:14px}
+.pie p{margin:0 0 8px}
+.pie a{display:block;margin:6px 0;transition:color .15s}
+.pie a:hover{color:var(--texto)}
+.pie .logo{display:inline-block;color:var(--texto);margin:0 0 10px}
+.pie-legal{border-top:1px solid var(--borde);padding-top:18px;margin:0;font-size:12px}
+
 /* ---------- Responsive y accesibilidad ---------- */
 @media(max-width:640px){
   .barra{padding:12px 16px}
   nav{flex-wrap:wrap;gap:10px}
-  .detalle{grid-template-columns:1fr}
+  .detalle{grid-template-columns:1fr;padding:22px;gap:22px}
+  .afiche{max-width:190px;margin:0 auto}
   .asiento{width:26px;height:26px;font-size:10px}
   .asiento.pasillo{margin-left:12px}
   .fila{gap:4px}
   .banner{padding:22px;min-height:260px}
   .banner-img{display:none}
   .banner-txt{max-width:100%}
-  .compra{flex-direction:column;align-items:flex-start}
+  .compra{grid-template-columns:56px 1fr;gap:14px}
+  .mini-poster{width:56px;height:84px}
+  .compra-pago{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left}
+  .funcion{width:calc(50% - 5px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:900px){
+  #nav-main{display:none}
+  .pie-grid{grid-template-columns:1fr 1fr}
+  .pie-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .hero{min-height:330px}
+  .hero .slide{padding:22px 20px 44px}
+  .hero-btn{display:none}
+  .grid{gap:24px 14px;grid-template-columns:repeat(2,1fr)}
+  .riel .peli{flex-basis:150px}
+}
