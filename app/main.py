@@ -8,6 +8,16 @@ from app.routes import peliculas, salas, funciones, auth, compras, reportes, res
 
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
 
+class EstaticosSinCache(StaticFiles):
+    """Obliga al navegador a revisar el archivo en cada visita (responde 304 si no cambió),
+    para que un despliegue nuevo no se vea mezclado con CSS o JS viejos guardados en caché."""
+
+    async def get_response(self, path, scope):
+        respuesta = await super().get_response(path, scope)
+        respuesta.headers["Cache-Control"] = "no-cache"
+        return respuesta
+
+
 app = FastAPI(title="Cine Estelar API", docs_url=None)
 app.include_router(auth.router)
 app.include_router(peliculas.router)
@@ -16,7 +26,7 @@ app.include_router(funciones.router)
 app.include_router(compras.router)
 app.include_router(reportes.router)
 app.include_router(resenas.router)
-app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
+app.mount("/static", EstaticosSinCache(directory=FRONTEND), name="static")
 
 ESTILO_OSCURO = """
 <style>
@@ -45,7 +55,7 @@ def docs_oscuro():
 
 @app.get("/", include_in_schema=False)
 def inicio():
-    return FileResponse(FRONTEND / "index.html")
+    return FileResponse(FRONTEND / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/salud")
